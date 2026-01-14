@@ -1,0 +1,21 @@
+# IDE
+.idea/
+*.iml
+*.iws
+
+# Build
+target/
+out/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temp
+tmp/
+temp/

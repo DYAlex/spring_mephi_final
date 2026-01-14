@@ -1,0 +1,68 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+  # Опционально: защита Eureka Dashboard
+  security:
+    user:
+      name: admin
+      password: admin123
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+  client:
+    register-with-eureka: false  # Eureka server не регистрируется сам в себе
+    fetch-registry: false        # Eureka server не получает реестр от других серверов
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
+  server:
+    # Настройки Eureka Server
+    enable-self-preservation: true           # Защита от "смерти" при потере связи с инстансами
+    renewal-percent-threshold: 0.85          # Порог для self-preservation (85%)
+    eviction-interval-timer-in-ms: 60000     # Интервал проверки неактивных инстансов (1 минута)
+    response-cache-update-interval-ms: 30000 # Интервал обновления кэша ответов (30 секунд)
+
+    # Peer awareness (для кластера)
+    peer-eureka-nodes-update-interval-ms: 60000
+    peer-eureka-status-refresh-time-interval-ms: 30000
+
+    # Настройки для development
+    wait-time-in-ms-when-sync-empty: 0
+    registry-sync-retries: 0
+  logging:
+    enabled: true
+    level: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    org.springframework.cloud.netflix.eureka: INFO
+    com.hotelbooking.eurekaserver: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Настройки для логирования Eureka событий

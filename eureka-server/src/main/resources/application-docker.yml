@@ -1,0 +1,25 @@
+server:
+  port: 8761
+
+eureka:
+  server:
+    # Disable self-preservation mode TEMPORARILY (not for production)
+    enable-self-preservation: false
+
+    # Eviction timer interval in milliseconds (default 60s)
+    eviction-interval-timer-in-ms: 60000
+
+    # Response cache update interval (default 30s)
+    response-cache-update-interval-ms: 30000
+
+spring:
+  security:
+    user:
+      name: admin
+      password: admin123
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

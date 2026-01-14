@@ -1,0 +1,68 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: booking-service
+          uri: lb://BOOKING-SERVICE
+          predicates:
+            - Path=/api/bookings/**
+          filters:
+            - StripPrefix=0
+
+        - id: booking-service-public
+          uri: lb://BOOKING-SERVICE
+          predicates:
+            - Path=/api/bookings/user/register, /api/bookings/user/auth
+          filters:
+            - StripPrefix=0
+
+        - id: hotel-service
+          uri: lb://HOTEL-SERVICE
+          predicates:
+            - Path=/api/hotels/**, /api/rooms/**
+          filters:
+            - StripPrefix=0
+
+eureka:
+  client:
+    service-url:
+      # How often to fetch registry from server (default 30s)
+      registry-fetch-interval-seconds: 30
+
+      # Heartbeat executor thread pool size
+      heartbeat-executor-thread-pool-size: 2
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    hostname: api-gateway
+    # Heartbeat interval (default 30s)
+    lease-renewal-interval-in-seconds: 30
+
+    # Time after which server expires instance (default 90s)
+    lease-expiration-duration-in-seconds: 90
+
+    prefer-ip-address: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.hotelbooking.apigateway: INFO
+    org.springframework.cloud.gateway: INFO
+
+jwt:
+  secret: your-secret-key-for-jwt-signing-must-be-at-least-32-chars-long
+  expiration: 3600000

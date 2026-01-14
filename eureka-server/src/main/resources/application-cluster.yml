@@ -1,0 +1,37 @@
+# Пример для 3-нодового кластера
+
+# Node 1 (порт 8761)
+# application-node1.yml:
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: eureka-node1
+  client:
+    service-url:
+      defaultZone: http://eureka-node2:8762/eureka/,http://eureka-node3:8763/eureka/
+
+# Node 2 (порт 8762)
+# application-node2.yml:
+server:
+  port: 8762
+
+eureka:
+  instance:
+    hostname: eureka-node2
+  client:
+    service-url:
+      defaultZone: http://eureka-node1:8761/eureka/,http://eureka-node3:8763/eureka/
+
+# Node 3 (порт 8763)
+# application-node3.yml:
+server:
+  port: 8763
+
+eureka:
+  instance:
+    hostname: eureka-node3
+  client:
+    service-url:
+      defaultZone: http://eureka-node1:8761/eureka/,http://eureka-node2:8762/eureka/
