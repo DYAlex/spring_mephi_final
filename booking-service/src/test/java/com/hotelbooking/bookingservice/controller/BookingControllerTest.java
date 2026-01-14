@@ -6,7 +6,6 @@ import com.hotelbooking.bookingservice.client.dto.HotelRoomResponse;
 import com.hotelbooking.bookingservice.dto.BookingRequest;
 import com.hotelbooking.bookingservice.dto.BookingResponse;
 import com.hotelbooking.bookingservice.model.Booking;
-import com.hotelbooking.bookingservice.model.User;
 import com.hotelbooking.bookingservice.service.BookingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
